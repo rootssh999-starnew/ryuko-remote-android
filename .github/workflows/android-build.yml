@@ -13,6 +13,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Configure Android SDK tools
+        run: echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses > /dev/null || true
       - name: Install Android SDK packages
